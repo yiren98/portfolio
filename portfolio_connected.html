@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yi Ren · Portfolio</title>
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: "#0b1220",
+            card: "#0f172a",
+            ring: "#60a5fa"
+          },
+          boxShadow: {
+            soft: "0 8px 30px rgba(0,0,0,.25)"
+          },
+          fontFamily: {
+            sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "Noto Sans SC", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass { background: rgba(255,255,255,0.04); backdrop-filter: blur(8px); }
+    .gradient-text{ background: linear-gradient(90deg,#60a5fa,#a78bfa,#34d399); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .fade-in{ animation: fade .6s ease both; }
+    @keyframes fade{ from{opacity:0; transform: translateY(8px)} to{opacity:1; transform:none} }
+  </style>
+</head>
+<body class="bg-bg text-slate-200 font-sans">
+  <!-- 顶部导航 -->
+  <header class="fixed top-0 inset-x-0 z-50">
+    <div class="mx-auto max-w-6xl px-4">
+      <nav class="mt-4 glass rounded-2xl border border-slate-700/50 shadow-soft px-4 py-2 flex items-center gap-4">
+        <a href="#home" class="px-3 py-2 rounded-xl hover:bg-white/5">Home</a>
+        <a href="#projects" class="px-3 py-2 rounded-xl hover:bg-white/5">Projects</a>
+        <a href="#experience" class="px-3 py-2 rounded-xl hover:bg-white/5">Experience</a>
+        <a href="#skills" class="px-3 py-2 rounded-xl hover:bg-white/5">skills</a>
+        <a href="#contact" class="px-3 py-2 rounded-xl hover:bg-white/5 ml-auto">contact</a>
+        <button id="themeBtn" class="px-3 py-2 rounded-xl border border-slate-700 hover:border-slate-500">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="min-h-screen flex items-center">
+    <div class="mx-auto max-w-6xl px-6 w-full pt-28">
+      <div class="grid md:grid-cols-2 gap-10 items-center">
+        <div class="fade-in">
+          <div class="text-sm text-slate-400 mb-2">👋Hi ，I am Yi Ren</div>
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight gradient-text">Yi Ren / Full‑Stack Developer</h1>
+          <p class="mt-4 text-slate-300/90 max-w-prose">Expert in Spring Boot, MyBatis-Plus, Redis, and front-end Vue/React. Passionate about high-quality engineering and user experience design.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#projects" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white">Projects</a>
+            <a href="mailto:ren980602@gmail.com" class="px-4 py-2 rounded-xl border border-slate-600 hover:border-slate-400">contact me</a>
+          </div>
+          <div class="mt-6 flex items-center gap-4 text-slate-400">
+            <a class="hover:text-white" href="https://github.com/yourname" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a class="hover:text-white" href="https://www.linkedin.com/in/yourname" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="relative fade-in">
+          <div class="aspect-square rounded-3xl border border-slate-700 shadow-soft overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1600&auto=format&fit=crop" alt="cover" class="w-full h-full object-cover" />
+          </div>
+          <div class="absolute -bottom-6 -left-6 hidden md:block bg-gradient-to-r from-blue-500/30 to-emerald-400/30 w-40 h-40 blur-2xl rounded-full -z-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 项目 -->
+  <section id="projects" class="py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-8">精选项目</h2>
+      <p class="text-slate-400 mb-8">下面是 3~6 个最能代表你的项目。卡片支持 hover 动效和外链。</p>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 卡片 1 -->
+        <a href="#" class="group block rounded-2xl border border-slate-700 bg-card p-5 shadow-soft hover:-translate-y-1 hover:shadow-xl transition">
+          <div class="aspect-video rounded-xl overflow-hidden mb-4">
+            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop" alt="proj" />
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="px-2 py-1 text-xs rounded-md bg-white/5 border border-slate-700">Spring Boot</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-white/5 border border-slate-700">MyBatis‑Plus</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold">SanGeng Blog 重构</h3>
+          <p class="text-slate-400 text-sm">模块化、接口治理、Redis 缓存与防抖、异步任务、JMeter 压测等。</p>
+        </a>
+        <!-- 卡片 2 -->
+        <a href="#" class="group block rounded-2xl border border-slate-700 bg-card p-5 shadow-soft hover:-translate-y-1 hover:shadow-xl transition">
+          <div class="aspect-video rounded-xl overflow-hidden mb-4">
+            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition" src="https://images.unsplash.com/photo-1527689368864-3a821dbccc34?q=80&w=1200&auto=format&fit=crop" alt="proj" />
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="px-2 py-1 text-xs rounded-md bg-white/5 border border-slate-700">Vue 3</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-white/5 border border-slate-700">Element Plus</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold">博客后台管理台</h3>
+          <p class="text-slate-400 text-sm">文章/分类/标签/权限管理，动态菜单与路由，RBAC。</p>
+        </a>
+        <!-- 卡片 3 -->
+        <a href="#" class="group block rounded-2xl border border-slate-700 bg-card p-5 shadow-soft hover:-translate-y-1 hover:shadow-xl transition">
+          <div class="aspect-video rounded-xl overflow-hidden mb-4">
+            <img class="w-full h-full object-cover group-hover:scale-[1.02] transition" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="proj" />
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="px-2 py-1 text-xs rounded-md bg-white/5 border border-slate-700">React</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-white/5 border border-slate-700">Framer Motion</span>
+          </div>
+          <h3 class="mt-3 text-lg font-bold">个人作品集站点</h3>
+          <p class="text-slate-400 text-sm">类似示例站的布局与动效，深色主题，响应式。</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 经历 -->
+  <section id="experience" class="py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-10">Work / Learning experience</h2>
+      <div class="relative pl-6 border-l border-slate-700">
+        <div class="mb-8">
+          <div class="text-sm text-slate-400">2024.09 — 2025.12</div>
+          <div class="text-xl font-bold">Study at University of New South Wales</div>
+          <p class="text-slate-400 mt-2">Master of Information Technology</p>
+        </div>
+        <div class="mb-8">
+          <div class="text-sm text-slate-400">2019.09 — 2024.5</div>
+          <div class="text-xl font-bold">Study at University of Illinois Springfield</div>
+          <p class="text-slate-400 mt-2">Bachelor of Science in Computer Science</p>
+        </div>
+        <div class="mb-8">
+          <div class="text-sm text-slate-400">2020.11 — 2022.09</div>
+          <div class="text-xl font-bold">Yundiantang Technology Co., Ltd. · Backend Development Internship</div>
+          <p class="text-slate-400 mt-2">Participated in the maintenance and development of the backend services for an online live teaching platform using Java and Spring Boot.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+   <!-- 技能 -->
+   <section id="skills" class="py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-8">Skill Stack</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl border border-slate-700 bg-card p-5 shadow-soft">
+          <div class="text-slate-400 text-sm mb-2">Backend</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Java</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Spring Boot</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">MyBatis-Plus</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">MySQL</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Redis</span>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-700 bg-card p-5 shadow-soft">
+          <div class="text-slate-400 text-sm mb-2">Frontend</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">HTML/CSS/JS</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Vue / React</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Tailwind</span>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-700 bg-card p-5 shadow-soft">
+          <div class="text-slate-400 text-sm mb-2">Tools</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Vite</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Webpack</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Docker</span>
+          </div>
+        </div>
+        <div class="rounded-2xl border border-slate-700 bg-card p-5 shadow-soft">
+          <div class="text-slate-400 text-sm mb-2">Other</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Git</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Linux</span>
+            <span class="px-2 py-1 text-xs rounded-md bg-slate-800 text-white border border-slate-600">Nginx</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 联系 -->
+  <section id="contact" class="py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Contact me</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- 改为有 id 的表单，去掉内联 onsubmit -->
+        <form id="contactForm" class="rounded-2xl border border-slate-700 bg-card p-6 shadow-soft">
+          <div class="grid gap-4">
+            <input id="emailInput" class="px-4 py-3 rounded-xl bg-white/5 border border-slate-700 outline-none focus:ring-2 focus:ring-ring" placeholder="Enter your email" type="email" required />
+            <textarea id="msgInput" class="px-4 py-3 rounded-xl bg-white/5 border border-slate-700 outline-none focus:ring-2 focus:ring-ring" rows="4" placeholder="Enter your message…" required></textarea>
+            <button id="sendBtn" type="submit" class="px-4 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white">Send</button>
+            <p id="contactHint" class="text-sm text-slate-400"></p>
+          </div>
+        </form>
+        <div class="rounded-2xl border border-slate-700 bg-card p-6 shadow-soft">
+          <div class="text-slate-300">Or send an email directly to</div>
+            <a class="text-lg mt-2 inline-block underline underline-offset-4 decoration-dotted text-white hover:text-emerald-400" href="mailto:ren980602@gmail.com">ren980602@gmail.com</a>
+          <div class="mt-6 text-slate-300">Social Links</div>
+          <div class="mt-2 flex gap-4">
+            <a class="text-white hover:text-indigo-400" href="https://github.com/yourname" target="_blank" rel="noreferrer">GitHub</a>
+             <a class="text-white hover:text-indigo-400" href="https://twitter.com/yourname" target="_blank" rel="noreferrer">Twitter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="py-10 border-t border-slate-800 text-center text-slate-500">
+    © <span id="y"></span> Yi Ren · Built with TailwindCSS
+  </footer>
+
+  <script>
+    // 年份
+    document.getElementById('y').textContent = new Date().getFullYear();
+    // 简单的暗色/亮色切换（默认暗色）
+    const btn = document.getElementById('themeBtn');
+    let light = false;
+    btn.addEventListener('click', ()=>{
+      light = !light;
+      document.documentElement.classList.toggle('light', light);
+      document.body.classList.toggle('bg-white');
+      document.body.classList.toggle('text-slate-800');
+    });
+
+    // ---------------- 前后端分离：表单提交到后端 API ----------------
+    const API_URL = 'http://localhost:8080/api/contact'; // TODO: 上线后改成你的后端地址，如 https://api.yourdomain.com/api/contact
+    const form = document.getElementById('contactForm');
+    const emailInput = document.getElementById('emailInput');
+    const msgInput = document.getElementById('msgInput');
+    const hint = document.getElementById('contactHint');
+    const sendBtn = document.getElementById('sendBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hint.textContent = '';
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sending...';
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: emailInput.value.trim(),
+            message: msgInput.value.trim()
+          })
+        });
+
+        if (!resp.ok) {
+          const txt = await resp.text();
+          throw new Error(txt || 'Request failed');
+        }
+        hint.className = 'text-sm text-emerald-400';
+        hint.textContent = '✔️ Sent successfully. I will get back to you soon.';
+        form.reset();
+      } catch (err) {
+        hint.className = 'text-sm text-rose-400';
+        hint.textContent = '✖️ ' + err.message;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send';
+      }
+    });
+  </script>
+</body>
+</html>
